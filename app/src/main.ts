@@ -57,6 +57,7 @@ import {
 } from './vue';
 import { phrase, textes } from './textes';
 import { noteDuCalcul } from './note';
+import { TYPE_XLSX, classeurDuCalcul, fichierExcel } from './excel';
 import { STYLES_TRACE } from './export';
 import './style.css';
 
@@ -331,6 +332,15 @@ document.addEventListener('click', (evenement) => {
       resultatsEnCsv(blocsEnTexte([...blocsDEntree(e.modele), ...blocsVent(e.vent), ...blocsNeige(e.neige)])),
       'text/csv;charset=utf-8'
     );
+  } else if (action === 'exporter-excel') {
+    const classeur = classeurDuCalcul(e.profil, e.modele, e.vent, e.neige, {
+      titre: exige<HTMLElement>('header h1').textContent ?? 'charges-climatiques',
+      projet: champsCartouche.projet.value,
+      element: champsCartouche.element.value,
+      date: new Date().toISOString().slice(0, 10),
+    });
+    const f = fichierExcel(classeur, e.modele.annexe);
+    telecharger(f.nom, f.octets, TYPE_XLSX);
   } else if (action === 'exporter-json') {
     telecharger(
       'charges-climatiques-actions.json',

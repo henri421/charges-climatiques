@@ -20,6 +20,13 @@ export const HYPOTHESES: string[] = textes().note.hypotheses;
 
 export const AVERTISSEMENT_PROFIL = textes().note.avertissementProfil;
 
+/** Normes citees dans le cartouche de la note et du classeur. */
+export function normesDe(annexe: ModeleSaisie['annexe']): string {
+  return annexe === 'lu'
+    ? 'EN 1991-1-3, EN 1991-1-4, ILNAS-EN 1991-1-3/AN-LU:2020, ILNAS-EN 1991-1-4/AN-LU:2020'
+    : 'EN 1991-1-3, EN 1991-1-4';
+}
+
 export function nomDuBatiment(m: ModeleSaisie): string {
   return textes().note.batiment(nombreAffiche(m.longueur, 2), nombreAffiche(m.largeur, 2), nombreAffiche(m.hauteur, 2));
 }
@@ -74,10 +81,7 @@ export function noteDuCalcul(
       projet: cartouche.projet,
       element: cartouche.element.trim() === '' ? nomDuBatiment(m) : cartouche.element,
       date: cartouche.date,
-      norme:
-        m.annexe === 'lu'
-          ? 'EN 1991-1-3, EN 1991-1-4, ILNAS-EN 1991-1-3/AN-LU:2020, ILNAS-EN 1991-1-4/AN-LU:2020'
-          : 'EN 1991-1-3, EN 1991-1-4',
+      norme: normesDe(m.annexe),
       outil: 'charges-climatiques',
     },
     sections: {

@@ -18,6 +18,8 @@ export {
 } from './norms/profil';
 export { ec1Recommande } from './norms/ec1-recommande';
 
+export { classeurClimatique } from './formules';
+
 export { verifierNeige } from './neige/verifier-neige';
 export { mu1 } from './neige/formes/mu';
 export { largeursDesVersants } from './neige/formes/toitures';
