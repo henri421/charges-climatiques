@@ -60,6 +60,8 @@ import { noteDuCalcul } from './note';
 import { TYPE_XLSX, classeurDuCalcul, fichierExcel } from './excel';
 import { STYLES_TRACE } from './export';
 import './style.css';
+import { brancherAides, brancherColonnes, langueCourante } from 'aedificium-ui';
+import { aide } from './aides';
 
 definirLangue(langueDuDocument(document));
 
@@ -71,6 +73,10 @@ function exige<T extends Element>(selecteur: string): T {
 }
 
 const formulaire = exige<HTMLFormElement>('#formulaire');
+
+// Infobulles d'aide des champs (aedificium-ui) : survol du libelle, focus au clavier, toucher.
+// Delegation sur la racine : les listes regenerees gardent leur aide.
+brancherAides(formulaire, aide);
 const selecteurCas = exige<HTMLSelectElement>('[data-role="cas-vent"]');
 const zones = {
   annexe: exige<HTMLElement>('[data-role="bandeau-annexe"]'),
@@ -401,6 +407,25 @@ barre = brancherFeuilles({
 });
 
 rafraichir();
+
+/**
+ * Colonnes redimensionnables (aedificium-ui) : la saisie et les resultats se partagent la largeur au
+ * gre de l'utilisateur, largeurs gardees dans ce navigateur, double-clic pour revenir
+ * aux largeurs par defaut. Seulement au-dessus de 60rem ; en dessous, la feuille de
+ * style empile les colonnes et rien n'est applique.
+ */
+const grille = document.querySelector('main');
+if (grille instanceof HTMLElement) {
+  brancherColonnes(grille, {
+    cle: 'charges-climatiques',
+    minimums: [320, 400],
+    actifSi: '(min-width: 60.01rem)',
+    libelle:
+      langueCourante() === 'en'
+        ? 'Drag to resize the columns; double-click: default widths'
+        : 'Tirer pour redimensionner les colonnes ; double-clic : largeurs par défaut',
+  });
+}
 
 // Hors navigateur (tests), pas de service worker.
 if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
